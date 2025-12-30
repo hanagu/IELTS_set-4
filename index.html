@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Flashcards Set 4 (301-400)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Load Inter Font & Noto Sans KR */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+        }
+
+        /* 3D Flip Effect Styles */
+        .card-container {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card-container.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari */
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 2rem;
+        }
+
+        .card-front {
+            background-color: white;
+            color: #1F2937; /* gray-800 */
+            border: 2px solid #E5E7EB;
+        }
+
+        .card-back {
+            background-color: #7C3AED; /* Violet-600 (Set 4 Theme) */
+            color: white;
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col justify-center items-center p-4">
+
+    <div class="w-full max-w-lg mx-auto">
+        <h1 class="text-2xl md:text-3xl font-bold text-center text-slate-800 mb-6">
+            Essential Vocabulary Set 4
+            <span class="block text-sm font-normal text-slate-500 mt-1">Words 301-400</span>
+        </h1>
+
+        <!-- Flashcard Container -->
+        <div id="flashcard-container" class="card-container w-full h-96 rounded-3xl cursor-pointer">
+            <div id="flashcard-inner" class="card-inner w-full h-full">
+                
+                <!-- Card Front: English Word + IPA -->
+                <div class="card-front">
+                    <div class="text-center">
+                        <p class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">English Word</p>
+                        <!-- Word -->
+                        <h2 id="front-word" class="text-4xl md:text-5xl font-extrabold text-slate-800 break-words mb-2">
+                            Media
+                        </h2>
+                        <!-- Pronunciation (IPA) -->
+                        <p id="front-ipa" class="text-xl text-slate-500 font-serif italic">
+                            /ˈmiːdiə/
+                        </p>
+                        <p class="text-gray-400 mt-8 text-sm animate-pulse">
+                            (Tap to flip)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Back: Meaning + Sentence + Translation -->
+                <div class="card-back">
+                    <div class="text-center w-full h-full flex flex-col justify-center items-center space-y-4">
+                        
+                        <!-- Korean Meaning -->
+                        <div class="w-full border-b border-violet-400 pb-4 mb-2">
+                            <h3 id="back-meaning" class="text-2xl md:text-3xl font-bold text-white">
+                                매체, 미디어
+                            </h3>
+                        </div>
+
+                        <!-- English Sentence -->
+                        <div class="w-full px-2">
+                            <p id="back-sentence" class="text-lg md:text-xl font-medium text-violet-100 italic">
+                                The event attracted extensive media coverage.
+                            </p>
+                        </div>
+
+                        <!-- Korean Translation -->
+                        <div class="w-full px-2">
+                            <p id="back-translation" class="text-sm text-violet-200">
+                                그 행사는 광범위한 언론 보도를 끌어냈다.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Counter -->
+        <div id="card-counter" class="text-center text-slate-500 mt-6 text-lg font-medium">
+            Card 1 / 100
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between mt-6 space-x-4 w-full">
+            <button id="prev-btn" class="flex-1 bg-white hover:bg-slate-50 text-slate-800 font-bold py-3 px-6 rounded-xl shadow-sm border border-slate-200 transition-colors duration-200">
+                &larr; Previous
+            </button>
+            <button id="next-btn" class="flex-1 bg-violet-600 hover:bg-violet-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-colors duration-200">
+                Next &rarr;
+            </button>
+        </div>
+
+        <!-- Shuffle Button -->
+        <div class="mt-4 w-full">
+            <button id="shuffle-btn" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-colors duration-200 flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Shuffle Cards
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Vocabulary Set 4: Words 301-400
+        const vocabulary = [
+            { word: "Media", ipa: "/ˈmiːdiə/", meaning: "매체, 미디어", sentence: "The media plays a huge role in society.", translation: "미디어는 사회에서 큰 역할을 한다." },
+            { word: "Medical", ipa: "/ˈmɛdɪkᵊl/", meaning: "의학의, 의료의", sentence: "She needs urgent medical attention.", translation: "그녀는 긴급한 의료 처치가 필요하다." },
+            { word: "Mental", ipa: "/ˈmɛntᵊl/", meaning: "정신의, 마음의", sentence: "Stress can affect your mental health.", translation: "스트레스는 정신 건강에 영향을 미칠 수 있다." },
+            { word: "Method", ipa: "/ˈmɛθəd/", meaning: "방법, 방식", sentence: "We need a new method for recycling.", translation: "우리는 재활용을 위한 새로운 방법이 필요하다." },
+            { word: "Migrate", ipa: "/maɪˈɡreɪt/", meaning: "이주하다, 이동하다", sentence: "Birds migrate south in winter.", translation: "새들은 겨울에 남쪽으로 이동한다." },
+            { word: "Military", ipa: "/ˈmɪlɪtəri/", meaning: "군대의, 군사", sentence: "He joined the military at 18.", translation: "그는 18세에 군대에 입대했다." },
+            { word: "Minimal", ipa: "/ˈmɪnɪmᵊl/", meaning: "최소한의, 아주 적은", sentence: "The damage was minimal.", translation: "피해는 최소한이었다." },
+            { word: "Minor", ipa: "/ˈmaɪnə/", meaning: "사소한, 소수의", sentence: "It was just a minor problem.", translation: "그것은 단지 사소한 문제였다." },
+            { word: "Mode", ipa: "/məʊd/", meaning: "방식, 모드", sentence: "Switch your phone to silent mode.", translation: "휴대전화를 무음 모드로 전환하세요." },
+            { word: "Modify", ipa: "/ˈmɒdɪfaɪ/", meaning: "수정하다, 변경하다", sentence: "We need to modify the design.", translation: "우리는 디자인을 수정해야 한다." },
+            { word: "Monitor", ipa: "/ˈmɒnɪtə/", meaning: "감시하다, 모니터", sentence: "Doctors closely monitored his condition.", translation: "의사들은 그의 상태를 면밀히 감시했다." },
+            { word: "Motive", ipa: "/ˈməʊtɪv/", meaning: "동기, 이유", sentence: "What was the motive for the crime?", translation: "범행 동기는 무엇이었습니까?" },
+            { word: "Mutual", ipa: "/ˈmjuːtʃʊəl/", meaning: "상호간의, 서로의", sentence: "Respect must be mutual.", translation: "존중은 상호적이어야 한다." },
+            { word: "Negative", ipa: "/ˈnɛɡətɪv/", meaning: "부정적인, 소극적인", sentence: "Don't be so negative all the time.", translation: "항상 그렇게 부정적이지 마세요." },
+            { word: "Neutral", ipa: "/ˈnjuːtrəl/", meaning: "중립적인", sentence: "I remained neutral during the argument.", translation: "나는 논쟁 중에 중립을 지켰다." },
+            { word: "Network", ipa: "/ˈnɛtwɜːk/", meaning: "망, 네트워크", sentence: "They built a strong support network.", translation: "그들은 강력한 지원 네트워크를 구축했다." },
+            { word: "Nevertheless", ipa: "/ˌnɛvəðəˈlɛs/", meaning: "그럼에도 불구하고", sentence: "It was raining; nevertheless, we went out.", translation: "비가 오고 있었지만, 그럼에도 불구하고 우리는 나갔다." },
+            { word: "Notion", ipa: "/ˈnəʊʃᵊn/", meaning: "개념, 생각", sentence: "He has a vague notion of what to do.", translation: "그는 무엇을 해야 할지에 대해 막연한 생각을 가지고 있다." },
+            { word: "Objective", ipa: "/əbˈdʒɛktɪv/", meaning: "목표, 객관적인", sentence: "My main objective is to learn English.", translation: "나의 주된 목표는 영어를 배우는 것이다." },
+            { word: "Observe", ipa: "/əbˈzɜːv/", meaning: "관찰하다, 준수하다", sentence: "Scientists observe the stars.", translation: "과학자들은 별을 관찰한다." },
+            { word: "Obvious", ipa: "/ˈɒbvɪəs/", meaning: "분명한, 명백한", sentence: "The answer is obvious.", translation: "답은 분명하다." },
+            { word: "Occupy", ipa: "/ˈɒkjʊpaɪ/", meaning: "차지하다, 점령하다", sentence: "Work occupies most of my time.", translation: "일이 내 시간의 대부분을 차지한다." },
+            { word: "Occur", ipa: "/əˈkɜː/", meaning: "발생하다, 일어나다", sentence: "The accident occurred yesterday.", translation: "사고는 어제 발생했다." },
+            { word: "Odd", ipa: "/ɒd/", meaning: "이상한, 홀수의", sentence: "That's an odd thing to say.", translation: "그것 참 이상한 말이네요." },
+            { word: "Offset", ipa: "/ˈɒfsɛt/", meaning: "상쇄하다", sentence: "Gains in one area offset losses in another.", translation: "한 분야의 이익이 다른 분야의 손실을 상쇄했다." },
+            { word: "Ongoing", ipa: "/ˈɒŋɡəʊɪŋ/", meaning: "진행 중인", sentence: "There is an ongoing investigation.", translation: "조사가 진행 중이다." },
+            { word: "Option", ipa: "/ˈɒpʃᵊn/", meaning: "선택, 옵션", sentence: "You have no other option.", translation: "당신에게 다른 선택권은 없다." },
+            { word: "Orient", ipa: "/ˈɔːrɪɛnt/", meaning: "지향하게 하다, 동양", sentence: "We need to orient our products towards youth.", translation: "우리는 제품을 젊은이들에게 맞춰야 한다." },
+            { word: "Outcome", ipa: "/ˈaʊtkʌm/", meaning: "결과", sentence: "We are waiting for the outcome of the election.", translation: "우리는 선거 결과를 기다리고 있다." },
+            { word: "Output", ipa: "/ˈaʊtpʊt/", meaning: "산출량, 출력", sentence: "Industrial output has increased.", translation: "산업 생산량이 증가했다." },
+            { word: "Overall", ipa: "/ˌəʊvərˈɔːl/", meaning: "전반적인, 전체의", sentence: "The overall cost was high.", translation: "전반적인 비용은 높았다." },
+            { word: "Overlap", ipa: "/ˈəʊvælæp/", meaning: "겹치다, 중복되다", sentence: "Our schedules overlap.", translation: "우리 일정은 겹친다." },
+            { word: "Panel", ipa: "/ˈpænᵊl/", meaning: "패널, 판", sentence: "A panel of experts judged the competition.", translation: "전문가 패널이 대회를 심사했다." },
+            { word: "Parallel", ipa: "/ˈpærəlɛl/", meaning: "평행한, 유사한", sentence: "The road runs parallel to the river.", translation: "그 도로는 강과 평행하게 뻗어 있다." },
+            { word: "Parameter", ipa: "/pəˈræmɪtə/", meaning: "매개변수, 한도", sentence: "We must work within certain parameters.", translation: "우리는 특정 한도 내에서 일해야 한다." },
+            { word: "Participate", ipa: "/pɑːˈtɪsɪpeɪt/", meaning: "참여하다, 참가하다", sentence: "Everyone should participate in the discussion.", translation: "모든 사람이 토론에 참여해야 한다." },
+            { word: "Perceive", ipa: "/pəˈsiːv/", meaning: "인지하다, 여기다", sentence: "She perceived a change in his behavior.", translation: "그녀는 그의 행동 변화를 감지했다." },
+            { word: "Period", ipa: "/ˈpɪərɪəd/", meaning: "기간, 시기", sentence: "We are going through a difficult period.", translation: "우리는 어려운 시기를 겪고 있다." },
+            { word: "Persist", ipa: "/pəˈsɪst/", meaning: "고집하다, 지속되다", sentence: "Why do you persist in blaming yourself?", translation: "왜 계속 자신을 비난하는 거야?" },
+            { word: "Perspective", ipa: "/pəˈspɛktɪv/", meaning: "관점, 시각", sentence: "Try to see it from my perspective.", translation: "내 관점에서 보려고 노력해 봐." },
+            { word: "Phase", ipa: "/feɪz/", meaning: "단계, 시기", sentence: "This is the final phase of the project.", translation: "이것이 프로젝트의 마지막 단계이다." },
+            { word: "Phenomenon", ipa: "/fɪˈnɒmɪnən/", meaning: "현상", sentence: "Gravity is a natural phenomenon.", translation: "중력은 자연 현상이다." },
+            { word: "Policy", ipa: "/ˈpɒlɪsi/", meaning: "정책, 방침", sentence: "The company has a strict privacy policy.", translation: "그 회사는 엄격한 개인정보 보호 정책을 가지고 있다." },
+            { word: "Portion", ipa: "/ˈpɔːʃᵊn/", meaning: "부분, 몫", sentence: "I read a portion of the book.", translation: "나는 그 책의 일부를 읽었다." },
+            { word: "Pose", ipa: "/pəʊz/", meaning: "제기하다, 자세를 취하다", sentence: "Pollution poses a threat to health.", translation: "오염은 건강에 위협을 제기한다." },
+            { word: "Positive", ipa: "/ˈpɒzɪtɪv/", meaning: "긍정적인, 확실한", sentence: "Try to keep a positive attitude.", translation: "긍정적인 태도를 유지하도록 노력해라." },
+            { word: "Potential", ipa: "/pəˈtɛnʃᵊl/", meaning: "잠재력, 가능성 있는", sentence: "She has great potential as a writer.", translation: "그녀는 작가로서 큰 잠재력을 가지고 있다." },
+            { word: "Precede", ipa: "/priːˈsiːd/", meaning: "선행하다, 앞서다", sentence: "A brief introduction preceded the speech.", translation: "연설 전에 짧은 소개가 있었다." },
+            { word: "Precise", ipa: "/prɪˈsaɪs/", meaning: "정확한, 정밀한", sentence: "Can you give me a precise time?", translation: "정확한 시간을 알려줄 수 있나요?" },
+            { word: "Predict", ipa: "/prɪˈdɪkt/", meaning: "예측하다", sentence: "It is hard to predict the weather.", translation: "날씨를 예측하기는 어렵다." },
+            { word: "Predominant", ipa: "/prɪˈdɒmɪnənt/", meaning: "두드러진, 우세한", sentence: "Green is the predominant color in the forest.", translation: "숲에서는 녹색이 주된 색이다." },
+            { word: "Preliminary", ipa: "/prɪˈlɪmɪnəri/", meaning: "예비의, 임시의", sentence: "These are preliminary results.", translation: "이것들은 예비 결과이다." },
+            { word: "Presume", ipa: "/prɪˈzjuːm/", meaning: "추정하다, 가정하다", sentence: "I presume you are tired.", translation: "당신이 피곤할 것이라고 추정합니다." },
+            { word: "Previous", ipa: "/ˈpriːvɪəs/", meaning: "이전의", sentence: "Do you have any previous experience?", translation: "이전 경험이 있습니까?" },
+            { word: "Primary", ipa: "/ˈpraɪməri/", meaning: "주된, 초등의", sentence: "Our primary goal is safety.", translation: "우리의 주된 목표는 안전이다." },
+            { word: "Prime", ipa: "/praɪm/", meaning: "주요한, 최고의", sentence: "He is the prime suspect.", translation: "그는 유력한 용의자이다." },
+            { word: "Principal", ipa: "/ˈprɪnsɪpᵊl/", meaning: "주요한, 교장", sentence: "The principal reason for my visit is business.", translation: "내 방문의 주된 이유는 사업이다." },
+            { word: "Prior", ipa: "/ˈpraɪə/", meaning: "이전의, 우선하는", sentence: "I have a prior engagement.", translation: "나는 선약이 있다." },
+            { word: "Priority", ipa: "/praɪˈɒrɪti/", meaning: "우선순위", sentence: "Safety is our top priority.", translation: "안전이 우리의 최우선 순위이다." },
+            { word: "Proceed", ipa: "/prəˈsiːd/", meaning: "진행하다, 나아가다", sentence: "Please proceed with your work.", translation: "일을 계속 진행해 주세요." },
+            { word: "Process", ipa: "/ˈprəʊsɛs/", meaning: "과정, 처리하다", sentence: "Learning is a slow process.", translation: "학습은 느린 과정이다." },
+            { word: "Professional", ipa: "/prəˈfɛʃənl/", meaning: "전문적인, 직업의", sentence: "You should seek professional advice.", translation: "전문적인 조언을 구해야 한다." },
+            { word: "Prohibit", ipa: "/prəˈhɪbɪt/", meaning: "금지하다", sentence: "Smoking is prohibited here.", translation: "여기서는 흡연이 금지되어 있다." },
+            { word: "Project", ipa: "/ˈprɒdʒɛkt/", meaning: "프로젝트, 계획하다", sentence: "We are working on a new project.", translation: "우리는 새 프로젝트를 진행 중이다." },
+            { word: "Promote", ipa: "/prəˈməʊt/", meaning: "촉진하다, 승진시키다", sentence: "Exercise promotes health.", translation: "운동은 건강을 증진한다." },
+            { word: "Proportion", ipa: "/prəˈpɔːʃᵊn/", meaning: "비율, 부분", sentence: "A large proportion of the budget goes to food.", translation: "예산의 큰 부분이 식비로 나간다." },
+            { word: "Prospect", ipa: "/ˈprɒspɛkt/", meaning: "전망, 가망", sentence: "There is little prospect of success.", translation: "성공할 가망이 거의 없다." },
+            { word: "Protocol", ipa: "/ˈprəʊtəkɒl/", meaning: "의정서, 규약", sentence: "We must follow the safety protocol.", translation: "우리는 안전 수칙을 따라야 한다." },
+            { word: "Psychological", ipa: "/ˌsaɪkəˈlɒdʒɪkᵊl/", meaning: "심리적인", sentence: "He suffered psychological trauma.", translation: "그는 심리적 외상을 입었다." },
+            { word: "Publish", ipa: "/ˈpʌblɪʃ/", meaning: "출판하다, 발표하다", sentence: "The book was published last year.", translation: "그 책은 작년에 출판되었다." },
+            { word: "Pursue", ipa: "/pəˈsjuː/", meaning: "추구하다, 뒤쫓다", sentence: "She wants to pursue a career in music.", translation: "그녀는 음악 경력을 추구하고 싶어 한다." },
+            { word: "Qualitative", ipa: "/ˈkwɒlɪtətɪv/", meaning: "질적인", sentence: "We noticed a qualitative improvement.", translation: "우리는 질적인 향상을 발견했다." },
+            { word: "Radical", ipa: "/ˈrædɪkᵊl/", meaning: "급진적인, 근본적인", sentence: "He proposed radical changes.", translation: "그는 급진적인 변화를 제안했다." },
+            { word: "Random", ipa: "/ˈrændəm/", meaning: "무작위의", sentence: "Pick a random number.", translation: "무작위 숫자를 고르세요." },
+            { word: "Range", ipa: "/reɪndʒ/", meaning: "범위, 다양성", sentence: "The price range is affordable.", translation: "가격 범위가 적당하다." },
+            { word: "Ratio", ipa: "/ˈreɪʃɪəʊ/", meaning: "비율", sentence: "The ratio of men to women is 2 to 1.", translation: "남녀 비율은 2대 1이다." },
+            { word: "Rational", ipa: "/ˈræʃənl/", meaning: "합리적인, 이성적인", sentence: "Let's try to be rational.", translation: "합리적이 되도록 노력합시다." },
+            { word: "React", ipa: "/riˈækt/", meaning: "반응하다", sentence: "How did he react to the news?", translation: "그는 그 소식에 어떻게 반응했나요?" },
+            { word: "Recover", ipa: "/rɪˈkʌvə/", meaning: "회복하다, 되찾다", sentence: "She is recovering from the flu.", translation: "그녀는 독감에서 회복 중이다." },
+            { word: "Refine", ipa: "/rɪˈfaɪn/", meaning: "정제하다, 개선하다", sentence: "We need to refine our plan.", translation: "우리는 계획을 다듬어야 한다." },
+            { word: "Reflect", ipa: "/rɪˈflɛkt/", meaning: "반사하다, 반영하다", sentence: "The mirror reflects light.", translation: "거울은 빛을 반사한다." },
+            { word: "Reform", ipa: "/rɪˈfɔːm/", meaning: "개혁하다, 개선하다", sentence: "The government promised tax reform.", translation: "정부는 세제 개혁을 약속했다." },
+            { word: "Regime", ipa: "/reɪˈʒiːm/", meaning: "정권, 체제", sentence: "The old regime was overthrown.", translation: "구 정권이 전복되었다." },
+            { word: "Region", ipa: "/ˈriːdʒən/", meaning: "지역, 지방", sentence: "This region is famous for wine.", translation: "이 지역은 와인으로 유명하다." },
+            { word: "Register", ipa: "/ˈrɛdʒɪstə/", meaning: "등록하다, 기록하다", sentence: "You must register for the course.", translation: "그 과정에 등록해야 한다." },
+            { word: "Regulate", ipa: "/ˈrɛɡjʊleɪt/", meaning: "규제하다, 조절하다", sentence: "Laws regulate our behavior.", translation: "법은 우리의 행동을 규제한다." },
+            { word: "Reinforce", ipa: "/ˌriːɪnˈfɔːs/", meaning: "강화하다, 보강하다", sentence: "We need to reinforce the walls.", translation: "우리는 벽을 보강해야 한다." },
+            { word: "Reject", ipa: "/rɪˈdʒɛkt/", meaning: "거절하다, 거부하다", sentence: "He rejected my offer.", translation: "그는 내 제안을 거절했다." },
+            { word: "Relate", ipa: "/rɪˈleɪt/", meaning: "관련시키다, 이야기하다", sentence: "How does this relate to the topic?", translation: "이것이 주제와 어떻게 관련되나요?" },
+            { word: "Relax", ipa: "/rɪˈlæks/", meaning: "쉬다, 긴장을 풀다", sentence: "Just sit back and relax.", translation: "그냥 앉아서 편히 쉬세요." },
+            { word: "Release", ipa: "/rɪˈliːs/", meaning: "풀어주다, 출시하다", sentence: "They released the prisoner.", translation: "그들은 죄수를 석방했다." },
+            { word: "Relevant", ipa: "/ˈrɛləvənt/", meaning: "관련된, 적절한", sentence: "Please provide relevant documents.", translation: "관련 서류를 제출해 주세요." },
+            { word: "Reliable", ipa: "/rɪˈlaɪəbᵊl/", meaning: "믿을 수 있는", sentence: "He is a reliable friend.", translation: "그는 믿을 수 있는 친구다." },
+            { word: "Relocate", ipa: "/riːləʊˈkeɪt/", meaning: "이전하다", sentence: "The company relocated to London.", translation: "그 회사는 런던으로 이전했다." },
+            { word: "Remove", ipa: "/rɪˈmuːv/", meaning: "제거하다, 치우다", sentence: "Please remove your shoes.", translation: "신발을 벗어 주세요." },
+            { word: "Render", ipa: "/ˈrɛndə/", meaning: "만들다, 제공하다", sentence: "The shock rendered him speechless.", translation: "충격으로 그는 말을 잃었다." },
+            { word: "Reproduce", ipa: "/ˌriːprəˈdjuːs/", meaning: "복제하다, 번식하다", sentence: "Bacteria reproduce quickly.", translation: "박테리아는 빠르게 번식한다." },
+            { word: "Require", ipa: "/rɪˈkwaɪə/", meaning: "요구하다, 필요하다", sentence: "This job requires patience.", translation: "이 직업은 인내심을 요구한다." },
+            { word: "Research", ipa: "/rɪˈsɜːtʃ/", meaning: "연구, 조사", sentence: "She is doing research on cancer.", translation: "그녀는 암에 대해 연구 중이다." },
+            { word: "Reside", ipa: "/rɪˈzaɪd/", meaning: "거주하다, 살다", sentence: "He resides in New York.", translation: "그는 뉴욕에 거주한다." }
+        ];
+
+        let currentCardIndex = 0;
+        let shuffledVocabulary = [...vocabulary]; // Clone the original array
+
+        // Get DOM elements
+        const cardContainer = document.getElementById('flashcard-container');
+        const frontWordEl = document.getElementById('front-word');
+        const frontIpaEl = document.getElementById('front-ipa'); // New IPA Element
+        const backMeaningEl = document.getElementById('back-meaning');
+        const backSentenceEl = document.getElementById('back-sentence');
+        const backTranslationEl = document.getElementById('back-translation');
+        const cardCounterEl = document.getElementById('card-counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+
+        // Function to load card content
+        function loadCard(index) {
+            if (index < 0 || index >= shuffledVocabulary.length) return;
+
+            currentCardIndex = index;
+            const cardData = shuffledVocabulary[index];
+
+            // Update Card Front
+            frontWordEl.textContent = cardData.word;
+            frontIpaEl.textContent = cardData.ipa; // Set IPA
+
+            // Update Card Back
+            backMeaningEl.textContent = cardData.meaning;
+            backSentenceEl.textContent = cardData.sentence;
+            backTranslationEl.textContent = cardData.translation;
+
+            // Update counter 
+            cardCounterEl.textContent = `Card ${index + 1} / ${shuffledVocabulary.length}`;
+
+            // Reset card to front face
+            cardContainer.classList.remove('is-flipped');
+        }
+
+        // Function to flip card
+        function flipCard() {
+            cardContainer.classList.toggle('is-flipped');
+        }
+
+        // Show next card
+        function nextCard() {
+            const nextIndex = (currentCardIndex + 1) % shuffledVocabulary.length;
+            loadCard(nextIndex);
+        }
+
+        // Show previous card
+        function prevCard() {
+            const prevIndex = (currentCardIndex - 1 + shuffledVocabulary.length) % shuffledVocabulary.length;
+            loadCard(prevIndex);
+        }
+
+        // Shuffle cards (Fisher-Yates algorithm)
+        function shuffleCards() {
+            let m = shuffledVocabulary.length, t, i;
+            while (m) {
+                i = Math.floor(Math.random() * m--);
+                t = shuffledVocabulary[m];
+                shuffledVocabulary[m] = shuffledVocabulary[i];
+                shuffledVocabulary[i] = t;
+            }
+            loadCard(0);
+        }
+
+        // Event Listeners
+        cardContainer.addEventListener('click', flipCard);
+        nextBtn.addEventListener('click', nextCard);
+        prevBtn.addEventListener('click', prevCard);
+        shuffleBtn.addEventListener('click', shuffleCards);
+
+        // On page load, shuffle and display the first card
+        shuffleCards();
+        loadCard(0);
+    </script>
+</body>
+</html>
